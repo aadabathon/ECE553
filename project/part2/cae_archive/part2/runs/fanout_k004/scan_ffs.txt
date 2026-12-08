@@ -1,0 +1,4 @@
+state_reg
+IR_reg_31_
+IR_reg_0_
+IR_reg_1_

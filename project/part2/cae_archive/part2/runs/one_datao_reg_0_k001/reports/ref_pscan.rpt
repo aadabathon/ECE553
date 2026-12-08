@@ -1,0 +1,134 @@
+ 
+****************************************
+Report : reference
+Design : b14
+Version: Y-2026.03
+Date   : Sun Dec  6 14:12:11 2026
+****************************************
+
+Attributes:
+    b - black box (unknown)
+   bo - allows boundary optimization
+    d - dont_touch
+   mo - map_only
+    h - hierarchical
+    n - noncombinational
+    r - removable
+    s - synthetic operator
+    u - contains unmapped logic
+
+Reference          Library       Unit Area   Count    Total Area   Attributes
+-----------------------------------------------------------------------------
+AND2X1_LVT         saed32lvt_tt0p85v25c
+                                  2.033152      45     91.491845  
+AND2X2_LVT         saed32lvt_tt0p85v25c
+                                  2.287296      16     36.596737  
+AND2X4_LVT         saed32lvt_tt0p85v25c
+                                  2.795584      14     39.138175  
+AND3X1_LVT         saed32lvt_tt0p85v25c
+                                  2.287296       2      4.574592  
+AND3X4_LVT         saed32lvt_tt0p85v25c
+                                  3.049728       1      3.049728  
+AO21X1_LVT         saed32lvt_tt0p85v25c
+                                  2.541440     355    902.211204  
+AO21X2_LVT         saed32lvt_tt0p85v25c
+                                  2.795584       1      2.795584  
+AO22X1_LVT         saed32lvt_tt0p85v25c
+                                  2.541440     269    683.647363  
+AO221X1_LVT        saed32lvt_tt0p85v25c
+                                  3.049728     265    808.177898  
+AO221X2_LVT        saed32lvt_tt0p85v25c
+                                  3.303872       1      3.303872  
+AO222X1_LVT        saed32lvt_tt0p85v25c
+                                  3.303872     207    683.901526  
+AOI21X1_LVT        saed32lvt_tt0p85v25c
+                                  3.049728       2      6.099456  
+AOI22X1_LVT        saed32lvt_tt0p85v25c
+                                  3.049728      24     73.193470  
+AOI221X1_LVT       saed32lvt_tt0p85v25c
+                                  3.558016      17     60.486273  
+DFFARX1_LVT        saed32lvt_tt0p85v25c
+                                  7.116032     214   1522.830874  n
+IBUFFX4_LVT        saed32lvt_tt0p85v25c
+                                  3.049728       1      3.049728  
+INVX0_LVT          saed32lvt_tt0p85v25c
+                                  1.270720      33     41.933760  
+INVX1_LVT          saed32lvt_tt0p85v25c
+                                  1.270720     166    210.939521  
+INVX2_LVT          saed32lvt_tt0p85v25c
+                                  1.524864      73    111.315069  
+INVX4_LVT          saed32lvt_tt0p85v25c
+                                  2.033152       1      2.033152  
+INVX8_LVT          saed32lvt_tt0p85v25c
+                                  3.049728       1      3.049728  
+MUX21X1_LVT        saed32lvt_tt0p85v25c
+                                  3.303872     165    545.138898  
+NAND2X0_LVT        saed32lvt_tt0p85v25c
+                                  1.524864      56     85.392382  
+NAND2X2_LVT        saed32lvt_tt0p85v25c
+                                  2.795584       2      5.591168  
+NAND2X4_LVT        saed32lvt_tt0p85v25c
+                                  3.303872       2      6.607744  
+NAND3X0_LVT        saed32lvt_tt0p85v25c
+                                  1.779008       8     14.232064  
+NAND4X0_LVT        saed32lvt_tt0p85v25c
+                                  2.033152       1      2.033152  
+NBUFFX2_LVT        saed32lvt_tt0p85v25c
+                                  2.033152      88    178.917385  
+NBUFFX4_LVT        saed32lvt_tt0p85v25c
+                                  2.541440      20     50.828800  
+NOR3X0_LVT         saed32lvt_tt0p85v25c
+                                  2.795584       1      2.795584  
+NOR4X0_LVT         saed32lvt_tt0p85v25c
+                                  3.049728       2      6.099456  
+OA21X1_LVT         saed32lvt_tt0p85v25c
+                                  2.541440       3      7.624320  
+OA22X1_LVT         saed32lvt_tt0p85v25c
+                                  2.541440       1      2.541440  
+OA221X1_LVT        saed32lvt_tt0p85v25c
+                                  3.049728      11     33.547007  
+OA222X1_LVT        saed32lvt_tt0p85v25c
+                                  3.303872       3      9.911616  
+OAI21X1_LVT        saed32lvt_tt0p85v25c
+                                  3.049728       1      3.049728  
+OR2X1_LVT          saed32lvt_tt0p85v25c
+                                  2.033152       6     12.198913  
+OR2X4_LVT          saed32lvt_tt0p85v25c
+                                  2.795584       1      2.795584  
+OR3X1_LVT          saed32lvt_tt0p85v25c
+                                  2.287296      24     54.895105  
+OR4X1_LVT          saed32lvt_tt0p85v25c
+                                  3.558016      36    128.088578  
+SDFFARX1_LVT       saed32lvt_tt0p85v25c
+                                  9.149184       1      9.149184  n
+XNOR2X1_LVT        saed32lvt_tt0p85v25c
+                                  4.320448       8     34.563583  
+XOR2X1_LVT         saed32lvt_tt0p85v25c
+                                  4.320448       2      8.640896  
+b14_DW01_add_1_DW01_add_5       141.558203       1    141.558203  h
+b14_DW01_add_2_DW01_add_6       141.558203       1    141.558203  h
+b14_DW01_add_3_DW01_add_7       141.558203       1    141.558203  h
+b14_DW01_add_4_DW01_add_8       141.558203       1    141.558203  h
+b14_DW01_add_5_DW01_add_9       201.282049       1    201.282049  h
+b14_DW01_add_6_DW01_add_10      166.210177       1    166.210177  h
+b14_DW01_add_7_DW01_add_11      146.386939       1    146.386939  h
+b14_DW01_add_8_DW01_add_12      148.928379       1    148.928379  h
+b14_DW01_add_9_DW01_add_13      148.928379       1    148.928379  h
+b14_DW01_add_10_DW01_add_14     148.928379       1    148.928379  h
+b14_DW01_add_11_DW01_add_15      98.099581       1     98.099581  h
+b14_DW01_add_12_DW01_add_16      98.099581       1     98.099581  h
+b14_DW01_cmp6_0_DW01_cmp6_8     306.751813       1    306.751813  h
+b14_DW01_sub_0                  178.409083       1    178.409083  h
+b14_DW01_sub_1                  178.409083       1    178.409083  h
+b14_DW01_sub_2                  178.409083       1    178.409083  h
+b14_DW01_sub_3                  178.409083       1    178.409083  h
+b14_DW01_sub_4                  214.751681       1    214.751681  h
+b14_DW01_sub_6                  184.508539       1    184.508539  h
+b14_DW01_sub_7                  184.508539       1    184.508539  h
+b14_DW01_sub_8                  184.508539       1    184.508539  h
+b14_DW01_sub_9                  184.508539       1    184.508539  h
+b14_DW01_sub_10                 235.845633       1    235.845633  h
+b14_DW01_sub_11                 235.845633       1    235.845633  h
+-----------------------------------------------------------------------------
+Total 67 references                                 10666.423669
+1

@@ -1,0 +1,19 @@
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT      17419
+ Possibly detected                PT       2526
+ Undetectable                     UD        126
+ ATPG untestable                  AU       1003
+ Not detected                     ND       6880
+ -----------------------------------------------
+ total faults                             27954
+ test coverage                            67.13%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                         120
+     #basic_scan patterns                     4
+     #fast_sequential patterns              116
+ -----------------------------------------------

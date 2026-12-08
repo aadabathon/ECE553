@@ -1,0 +1,16 @@
+state_reg
+IR_reg_31_
+IR_reg_0_
+IR_reg_1_
+IR_reg_2_
+IR_reg_3_
+IR_reg_4_
+IR_reg_5_
+IR_reg_6_
+IR_reg_7_
+IR_reg_8_
+IR_reg_9_
+IR_reg_10_
+IR_reg_11_
+IR_reg_12_
+IR_reg_13_

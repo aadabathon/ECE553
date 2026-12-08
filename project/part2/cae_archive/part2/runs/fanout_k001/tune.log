@@ -1,0 +1,147 @@
+WARNING:  $SYNOPSYS and $SYNOPSYS_TMAX are set differently, using $SYNOPSYS_TMAX
+WARNING:      SYNOPSYS_TMAX = /srv/auto/apps/synopsys-2026/txs/Y-2026.03
+WARNING:      SYNOPSYS      = /srv/auto/apps/synopsys-2026/syn/Y-2026.03
+
+                             Synopsys TestMAX (TM) 
+                                  TetraMAX (R)
+
+                 Version Y-2026.03 for linux64 - Feb 24, 2026  
+
+                    Copyright (c) 1996 - 2026 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+
+ Tcl mode is on by default. Use -notcl to run in native mode.
+ Executing startup file "/srv/auto/apps/synopsys-2026/txs/Y-2026.03/admin/setup/tmaxtcl.rc".
+# tune.tcl -- ATPG option sweep on one partial-scan netlist (uses Part 1's exp helper)
+read_netlist b14_pscan.vg
+ Begin reading netlist ( b14_pscan.vg )...
+ End parsing Verilog file b14_pscan.vg with 0 errors.
+ End reading netlist: #modules=71, top=b14, #lines=5658, CPU_time=0.04 sec, Memory=2MB
+read_netlist /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v -library
+ Begin reading netlist ( /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v )...
+ End parsing Verilog file /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v with 0 errors.
+ End reading netlist: #modules=330, top=saed32_xbuf_LVT, #lines=30008, CPU_time=0.07 sec, Memory=2MB
+run_build_model b14
+ ------------------------------------------------------------------------------
+ Begin build model for topcut = b14 ...
+ ------------------------------------------------------------------------------
+ There were 8425 primitives and 229 faultable pins removed during model optimizations
+ Warning: Rule B7 (undriven module output pin) was violated 27 times.
+ Warning: Rule B8 (unconnected module input pin) was violated 181 times.
+ Warning: Rule B10 (unconnected module internal net) was violated 23 times.
+ Warning: Rule N20 (underspecified UDP) was violated 1 times.
+ End build model: #primitives=9561, CPU_time=0.01 sec, Memory=4MB
+ ------------------------------------------------------------------------------
+ Begin learning analyses...
+ End learning analyses, total learning CPU time=0.02 sec.
+ ------------------------------------------------------------------------------
+set_drc b14_pscan.stil
+run_drc
+ ------------------------------------------------------------------------------
+ Begin scan design rules checking...
+ ------------------------------------------------------------------------------
+ Begin reading test protocol file b14_pscan.stil...
+ End parsing STIL file b14_pscan.stil with 0 errors.
+ Test protocol file reading completed, CPU time=0.06 sec.
+ ------------------------------------------------------------------------------
+ Begin simulating test protocol procedures...
+ Test protocol simulation completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin scan chain operation checking...
+ Chain chain1 successfully traced with 1 scan_cells.
+ Warning: Rule S19 (nonscan cell disturb) was violated 214 times.
+ Scan chain operation checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin clock rules checking...
+ Clock rules checking completed, CPU time=0.00 sec.
+ Performing clock grouping analysis for 2 clocks.
+ Clock grouping results: #pairs=0, #groups=0, #serial_pairs=0, #disturbed_pairs=0, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin tracing connection cones...
+ Tracing connection cones completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin nonscan rules checking...
+ Nonscan cell summary: #DFF=214  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+ Nonscan behavior:  #LE=214
+ Nonscan rules checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin DRC dependent learning...
+ Fast-sequential depth results: control=3(9480), observe=3(6771), detect=5(6741), CPU time=0.00 sec
+ DRC dependent learning completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin set operation for load unload constant latches...
+ Set operation for load unload constant latches completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ DRC Summary Report
+ ------------------------------------------------------------------------------
+ Warning: Rule S19 (nonscan cell disturb) was violated 214 times.
+ There were 214 violations that occurred during DRC process.
+ Design rules checking was successful, total CPU time=0.06 sec.
+ ------------------------------------------------------------------------------
+set_faults -model stuck
+add_faults -all
+ 27954 faults were added to fault list.
+source ../../../explore/exp.tcl
+set b "-merge high -capture_cycles"
+-merge high -capture_cycles
+exp cc10_a100_ac   "-abort_limit 100 -fill adjacent $b 10" "-auto_compression"
+cc10_a100_ac TC= 63.76%  N= 115  (20s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+exp cc10_a10_ac    "-abort_limit 10 -fill adjacent $b 10" "-auto_compression"
+ Warning: Internal pattern set is now deleted. (M133)
+cc10_a10_ac TC= 52.46%  N=  91  (9s)  set_atpg -abort_limit 10 -fill adjacent -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+exp cc10_a1000_ac  "-abort_limit 1000 -fill adjacent $b 10" "-auto_compression"
+ Warning: Internal pattern set is now deleted. (M133)
+cc10_a1000_ac TC= 70.30%  N= 122  (74s)  set_atpg -abort_limit 1000 -fill adjacent -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+exp cc10_a100_opt  "-abort_limit 100 -fill adjacent $b 10" "-optimize_patterns"
+ Warning: Internal pattern set is now deleted. (M133)
+cc10_a100_opt TC=  0.11%  N=   0  (0s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 10 | run_atpg -optimize_patterns | rand 0
+exp cc10_a100_pl   "-abort_limit 100 -fill adjacent $b 10" ""
+cc10_a100_pl TC= 40.93%  N=  79  (28s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 10 | run_atpg  | rand 0
+exp cc10_a100_fR   "-abort_limit 100 -fill random $b 10" "-auto_compression"
+ Warning: Internal pattern set is now deleted. (M133)
+cc10_a100_fR TC= 61.21%  N= 109  (19s)  set_atpg -abort_limit 100 -fill random -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+exp cc10_a100_f0   "-abort_limit 100 -fill 0 $b 10" "-auto_compression"
+ Warning: Internal pattern set is now deleted. (M133)
+cc10_a100_f0 TC= 58.79%  N= 107  (19s)  set_atpg -abort_limit 100 -fill 0 -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+exp cc9_a100_ac    "-abort_limit 100 -fill adjacent $b 9" "-auto_compression"
+ Warning: Internal pattern set is now deleted. (M133)
+cc9_a100_ac TC= 64.93%  N= 112  (17s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 9 | run_atpg -auto_compression | rand 0
+exp cc7_a100_ac    "-abort_limit 100 -fill adjacent $b 7" "-auto_compression"
+ Warning: Internal pattern set is now deleted. (M133)
+cc7_a100_ac TC= 62.75%  N= 123  (17s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 7 | run_atpg -auto_compression | rand 0
+exp cc12_a100_ac   "-abort_limit 100 -fill adjacent $b 12" "-auto_compression"
+ Warning: Internal pattern set is now deleted. (M133)
+ Error: Invalid argument "12". (M1)
+ Information: script 'tune.tcl'
+	stopped at line 20 due to error. (CMD-081)
+
+Extended error info:
+
+    while executing
+"set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 12"
+    ("eval" body line 1)
+    invoked from within
+"eval set_atpg $setopts"
+    (procedure "exp" line 3)
+    invoked from within
+"exp cc12_a100_ac   "-abort_limit 100 -fill adjacent $b 12" "-auto_compression""
+    (file "tune.tcl" line 20)
+ -- End Extended Error Info
+TEST-T> clear; cd ~/ece553/Project/part2/runs/fanout_k001; cut -c1-60 explore/results.txt; grep -iE 'error' tune.log | head -3; awk '$4 ~ /\// && $5 ~ /%$/ { tc=$5; sub("%","",tc); n=$1; m=tc/((13524.49/14233)*(n/480)); if (tc>=40 && m>best) {best=m; bn=n; btc=tc}; if (n%10==0) printf "N=%d TC=%s M=%.0f | ", n, tc , m; last=n" "tc} END{print "\nbest capped: N="bn" TC="btc" M="best; print "final:", last}' explore/x_cc10_a1000_ac.log
+[3J[H[2J Error: unknown command 'cut' (CMD-005)
+
+TEST-T> exit

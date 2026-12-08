@@ -1,0 +1,729 @@
+
+                           Design Compiler Graphical 
+                                 DC Ultra (TM)
+                                  DFTMAX (TM)
+                              Power Compiler (TM)
+                                 DesignWare (R)
+                                 DC Expert (TM)
+                               Design Vision (TM)
+                               HDL Compiler (TM)
+                               VHDL Compiler (TM)
+                                  DFT Compiler
+                               Design Compiler(R)
+
+                 Version Y-2026.03 for linux64 - Feb 24, 2026 
+
+                    Copyright (c) 1988 - 2026 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+      Inc.  This software may only be used in accordance with the terms and
+  conditions of a written license agreement with Synopsys, Inc.  All other use,
+   reproduction, or distribution of this software is strictly prohibited.  By
+   installing, accessing, using, or executing this software, you agree that it
+  will reside on, operate within, and have access to the computers and networks
+    where such software is used ("Host System"), and that Synopsys may access
+     components and data of the Host System as necessary for it to function
+ properly, to authenticate and validate license keys, to verify that it is used
+ only in conformity with the applicable license restrictions, and to communicate
+                 error messages and associated data to Synopsys.
+
+Initializing...
+Current time:       Sun Dec  6 14:05:15 2026
+Hostname:           linux-2635
+CPU Model:          Intel(R) Core(TM) i5-14600
+CPU Details:        Cores = 20 : Sockets = 1 : Cache Size = 24576 KB : Freq = 0.80 GHz
+OS:                 Linux 6.12.118+deb13-amd64
+RAM:                 31 GB (Free  13 GB)
+Swap:                 1 GB (Free   1 GB)
+Work Filesystem:    /userspace/ashebani mounted to userspace.cae.wisc.edu:/userspace/ashebani
+Tmp Filesystem:     /tmp mounted to tmpfs
+Work Disk:           25 GB (Free  21 GB)
+Tmp Disk:            15 GB (Free  15 GB)
+
+CPU Load: 12%, Ram Free: 13 GB, Swap Free: 1 GB, Work Disk Free: 21 GB, Tmp Disk Free: 15 GB
+# synthesis_pscan.tcl -- ECE553 F26 Project Part 2: partial-scan synthesis of b14
+# Run from a folder holding b14.vhd, .synopsys_dc.setup and scan_ffs.txt:
+#   synopsys-run design_vision -no_gui -f synthesis_pscan.tcl | tee synth_pscan.log
+# scan_ffs.txt = the flops to put on the scan chain, one netlist name per line
+# (e.g. IR_reg_3_); every other flop stays a plain (non-scan) D flip-flop.
+file mkdir reports
+# Read RTL, add dedicated scan-in / scan-enable / scan-out ports (as in Part 1)
+read_file -format vhdl b14.vhd
+Loading db file '/srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/db_nldm/saed32lvt_tt0p85v25c.db'
+Loading db file '/srv/auto/apps/saed32_edk/2023/lib/io_std/db_nldm/saed32io_wb_tt1p05v25c_2p5v.db'
+Loading db file '/srv/auto/apps/synopsys-2026/syn/Y-2026.03/libraries/syn/gtech.db'
+Loading db file '/srv/auto/apps/synopsys-2026/syn/Y-2026.03/libraries/syn/standard.sldb'
+  Loading link library 'saed32lvt_tt0p85v25c'
+  Loading link library 'saed32io_wb_tt1p05v25c_2p5v'
+  Loading link library 'gtech'
+Running PRESTO HDLC
+Compiling Entity Declaration B14
+Compiling Architecture BEHAV of B14
+Warning:  /userspace/ashebani/ece553/Project/part2/runs/one_IR_reg_31_k001/b14.vhd:475: Potential overflow which may cause synthesis and simulation mismatch in operator '*'. (ELAB-373)
+Warning:  /userspace/ashebani/ece553/Project/part2/runs/one_IR_reg_31_k001/b14.vhd:476: Potential overflow which may cause synthesis and simulation mismatch in operator '*'. (ELAB-373)
+
+Statistics for case statements in always block in file
+	'/userspace/ashebani/ece553/Project/part2/runs/one_IR_reg_31_k001/b14.vhd'
+===========================================================
+|    Line    |  full/ parallel  |      block location     |
+===========================================================
+|     78     |    auto/auto     | always block at line 19 |
+|    101     |    auto/auto     | always block at line 19 |
+|    107     |    auto/auto     | always block at line 19 |
+|    231     |    auto/auto     | always block at line 19 |
+|    233     |    auto/auto     | always block at line 19 |
+|    246     |    auto/auto     | always block at line 19 |
+|    254     |    auto/auto     | always block at line 19 |
+|    269     |    auto/auto     | always block at line 19 |
+|    281     |    auto/auto     | always block at line 19 |
+|    289     |    auto/auto     | always block at line 19 |
+|    301     |    auto/auto     | always block at line 19 |
+|    309     |    auto/auto     | always block at line 19 |
+|    321     |    auto/auto     | always block at line 19 |
+|    329     |    auto/auto     | always block at line 19 |
+|    341     |    auto/auto     | always block at line 19 |
+|    349     |    auto/auto     | always block at line 19 |
+|    361     |    auto/auto     | always block at line 19 |
+|    369     |    auto/auto     | always block at line 19 |
+|    381     |    auto/auto     | always block at line 19 |
+|    389     |    auto/auto     | always block at line 19 |
+|    401     |    auto/auto     | always block at line 19 |
+|    409     |    auto/auto     | always block at line 19 |
+|    421     |    auto/auto     | always block at line 19 |
+|    429     |    auto/auto     | always block at line 19 |
+|    441     |    auto/auto     | always block at line 19 |
+|    449     |    auto/auto     | always block at line 19 |
+|    461     |    auto/auto     | always block at line 19 |
+|    469     |    auto/auto     | always block at line 19 |
+|    484     |    auto/auto     | always block at line 19 |
+|    494     |    auto/auto     | always block at line 19 |
+|    109     |    auto/auto     | always block at line 19 |
+|    121     |    auto/auto     | always block at line 19 |
+===========================================================
+
+Inferred memory devices in process in routine 'b14' in file
+	 /userspace/ashebani/ece553/Project/part2/runs/one_IR_reg_31_k001/b14.vhd'.
+==================================================================================
+|    Register Name    |   Type    | Width | Bus | MB |  Set  | Reset | ST | Line |
+==================================================================================
+|       IR_reg        | Flip-flop |  32   |  Y  | N  | None  | Async | N  |  19  |
+|        d_reg        | Flip-flop |  32   |  Y  | N  | None  | Async | N  |  19  |
+|        B_reg        | Flip-flop |   1   |  N  | N  | None  | Async | N  |  19  |
+|      reg0_reg       | Flip-flop |  32   |  Y  | N  | None  | Async | N  |  19  |
+|      reg1_reg       | Flip-flop |  32   |  Y  | N  | None  | Async | N  |  19  |
+|      reg2_reg       | Flip-flop |  32   |  Y  | N  | None  | Async | N  |  19  |
+|      reg3_reg       | Flip-flop |  29   |  Y  | N  | None  | Async | N  |  19  |
+|      addr_reg       | Flip-flop |  20   |  Y  | N  | None  | Async | N  |  19  |
+|       rd_reg        | Flip-flop |   1   |  N  | N  | None  | Async | N  |  19  |
+|       wr_reg        | Flip-flop |   1   |  N  | N  | None  | Async | N  |  19  |
+|      datao_reg      | Flip-flop |  32   |  Y  | N  | None  | Async | N  |  19  |
+|      state_reg      | Flip-flop |   1   |  N  | N  | None  | Async | N  |  19  |
+==================================================================================
+Presto compilation completed successfully.
+[Warning]: Starting in Y release, read_file/read_verilog will only support reading netlist format Verilog.  For RTL reading, please move to the analyze/elaborate commands (VER-1065)
+Loaded 1 design.
+Current design is 'b14'.
+b14
+current_design b14
+{b14}
+link
+
+  Linking design 'b14'
+  Using the following designs and libraries:
+  --------------------------------------------------------------------------
+  b14                         /userspace/ashebani/ece553/Project/part2/runs/one_IR_reg_31_k001/b14.db
+  saed32lvt_tt0p85v25c (library) /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/db_nldm/saed32lvt_tt0p85v25c.db
+  saed32io_wb_tt1p05v25c_2p5v (library) /srv/auto/apps/saed32_edk/2023/lib/io_std/db_nldm/saed32io_wb_tt1p05v25c_2p5v.db
+
+Information: Summary of messages issued during linking: (LINK-1806)
+No messages were issued during linking.
+1
+create_port -direction in  {test_si test_se}
+1
+create_port -direction out {test_so}
+1
+# Test-ready compile maps every flop to a mux-D scan flop for now;
+# change_names gives the final netlist names that scan_ffs.txt uses
+set_scan_configuration -style multiplexed_flip_flop
+Accepted scan configuration for modes: all_dft
+1
+compile -scan
+CPU Load: 12%, Ram Free: 13 GB, Swap Free: 1 GB, Work Disk Free: 21 GB, Tmp Disk Free: 15 GB
+Information: Choosing a test methodology will restrict the optimization of sequential cells. (UIO-12)
+Warning: Setting attribute 'fix_multiple_port_nets' on design 'b14'. (UIO-59)
+Information: Evaluating DesignWare library utilization. (UISN-27)
+
+============================================================================
+| DesignWare Building Block Library  |         Version         | Available |
+============================================================================
+| Basic DW Building Blocks           | Y-2026.03-DWBB_202603.0 |     *     |
+| Licensed DW Building Blocks        |                         |           |
+============================================================================
+
+====================================================================================================
+| Flow Information                                                                                 |
+----------------------------------------------------------------------------------------------------
+| Flow         | Design Compiler                                                                   |
+| Command Line | -scan                                                                             |
+====================================================================================================
+| Design Information                                      | Value                                  |
+====================================================================================================
+| Number of Scenarios                                     | 0                                      |
+| Leaf Cell Count                                         | 3442                                   |
+| Number of User Hierarchies                              | 0                                      |
+| Sequential Cell Count                                   | 245                                    |
+| Macro Count                                             | 0                                      |
+| Pad Count                                               | 0                                      |
+| Number of Power Domains                                 | 0                                      |
+| Number of Path Groups                                   | 1                                      |
+| Number of VT Class                                      | 2                                      |
+| Number of Clocks                                        | 0                                      |
+| Number of Dont Touch Cells                              | 425                                    |
+| Number of Dont Touch Nets                               | 0                                      |
+| Number of Size Only Cells                               | 0                                      |
+| Design with Target Library Subset (with clock_path)     | false  (false )                        |
+| Design with UPF Data                                    | false                                  |
+====================================================================================================
+
+Information: There are 86 potential problems in your design. Please run 'check_design' for more information. (LINT-99)
+
+
+Warning: Operating condition tt0p85v25c set on design b14 has different process,
+voltage and temperatures parameters than the parameters at which target library 
+saed32io_wb_tt1p05v25c_2p5v is characterized. Delays may be inaccurate as a result. (OPT-998)
+
+  Beginning Pass 1 Mapping
+  ------------------------
+  Processing 'b14'
+Module: DW01_MUX, Ports: 4, Input: 3, Output: 1, Inout: 0
+Module: DW01_MUX, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_mmux_width2, Ports: 7, Input: 5, Output: 2, Inout: 0
+Module: DW01_mmux_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_mmux_width3, Ports: 10, Input: 7, Output: 3, Inout: 0
+Module: DW01_mmux_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_mmux_width4, Ports: 13, Input: 9, Output: 4, Inout: 0
+Module: DW01_mmux_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_mmux_width5, Ports: 16, Input: 11, Output: 5, Inout: 0
+Module: DW01_mmux_width5, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp2_width32, Ports: 68, Input: 66, Output: 2, Inout: 0
+Module: DW01_cmp2_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_NAND2, Ports: 3, Input: 2, Output: 1, Inout: 0
+Module: DW01_NAND2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width32, Ports: 98, Input: 65, Output: 33, Inout: 0
+Module: DW01_sub_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width32, Ports: 98, Input: 65, Output: 33, Inout: 0
+Module: DW01_sub_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width2, Ports: 8, Input: 5, Output: 3, Inout: 0
+Module: DW01_add_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width2, Ports: 8, Input: 5, Output: 3, Inout: 0
+Module: DW01_add_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width3, Ports: 11, Input: 7, Output: 4, Inout: 0
+Module: DW01_add_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width3, Ports: 11, Input: 7, Output: 4, Inout: 0
+Module: DW01_add_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width4, Ports: 14, Input: 9, Output: 5, Inout: 0
+Module: DW01_add_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width4, Ports: 14, Input: 9, Output: 5, Inout: 0
+Module: DW01_add_width4, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width31, Ports: 95, Input: 63, Output: 32, Inout: 0
+Module: DW01_add_width31, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width31, Ports: 95, Input: 63, Output: 32, Inout: 0
+Module: DW01_add_width31, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp6_width3, Ports: 13, Input: 7, Output: 6, Inout: 0
+Module: DW01_cmp6_width3, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width20, Ports: 62, Input: 41, Output: 21, Inout: 0
+Module: DW01_add_width20, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width20, Ports: 62, Input: 41, Output: 21, Inout: 0
+Module: DW01_add_width20, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width29, Ports: 89, Input: 59, Output: 30, Inout: 0
+Module: DW01_sub_width29, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width29, Ports: 89, Input: 59, Output: 30, Inout: 0
+Module: DW01_sub_width29, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width30, Ports: 92, Input: 61, Output: 31, Inout: 0
+Module: DW01_add_width30, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width30, Ports: 92, Input: 61, Output: 31, Inout: 0
+Module: DW01_add_width30, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width29, Ports: 89, Input: 59, Output: 30, Inout: 0
+Module: DW01_add_width29, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width29, Ports: 89, Input: 59, Output: 30, Inout: 0
+Module: DW01_add_width29, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width30, Ports: 92, Input: 61, Output: 31, Inout: 0
+Module: DW01_sub_width30, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_sub_width30, Ports: 92, Input: 61, Output: 31, Inout: 0
+Module: DW01_sub_width30, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width32, Ports: 98, Input: 65, Output: 33, Inout: 0
+Module: DW01_add_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width32, Ports: 98, Input: 65, Output: 33, Inout: 0
+Module: DW01_add_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW02_mult_A_width2_B_width6, Ports: 17, Input: 9, Output: 8, Inout: 0
+Module: DW02_mult_A_width2_B_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_add_width6, Ports: 20, Input: 13, Output: 7, Inout: 0
+Module: DW01_add_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_absval_width2, Ports: 4, Input: 2, Output: 2, Inout: 0
+Module: DW01_absval_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_inc_width2, Ports: 4, Input: 2, Output: 2, Inout: 0
+Module: DW01_inc_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_absval_width6, Ports: 12, Input: 6, Output: 6, Inout: 0
+Module: DW01_absval_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_inc_width6, Ports: 12, Input: 6, Output: 6, Inout: 0
+Module: DW01_inc_width6, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_inc_width8, Ports: 16, Input: 8, Output: 8, Inout: 0
+Module: DW01_inc_width8, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_cmp6_width32, Ports: 71, Input: 65, Output: 6, Inout: 0
+Module: DW01_cmp6_width32, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW01_NOT, Ports: 2, Input: 1, Output: 1, Inout: 0
+Module: DW01_NOT, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Module: DW02_mult_A_width6_B_width2, Ports: 17, Input: 9, Output: 8, Inout: 0
+Module: DW02_mult_A_width6_B_width2, Registers: 0, Async set/reset: 0, Sync set/reset: 0
+Information: The register 'd_reg[21]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[27]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[26]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[25]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[24]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[23]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[22]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[7]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[13]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[12]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[11]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[10]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[9]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[8]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[2]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[3]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[4]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[5]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[6]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[15]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[16]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[17]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[18]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[19]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[20]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[14]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[29]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[30]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[31]' is a constant and will be removed. (OPT-1206)
+Information: The register 'd_reg[28]' is a constant and will be removed. (OPT-1206)
+
+  Updating timing information
+Information: Updating design information... (UID-85)
+Information: Design 'b14' has no optimization constraints set. (OPT-108)
+
+  Beginning Implementation Selection
+  ----------------------------------
+  Processing 'b14_DW01_cmp2_0'
+  Processing 'b14_DW01_cmp2_1'
+  Processing 'b14_DW01_cmp2_2'
+  Processing 'b14_DW01_cmp2_3'
+  Processing 'b14_DW02_mult_0'
+  Processing 'b14_DW01_absval_0_DW01_absval_2'
+  Processing 'b14_DW01_add_0_DW01_add_4'
+  Processing 'b14_DW01_sub_0'
+  Processing 'b14_DW01_add_1_DW01_add_5'
+  Processing 'b14_DW01_sub_1'
+  Processing 'b14_DW01_add_2_DW01_add_6'
+  Processing 'b14_DW01_sub_2'
+  Processing 'b14_DW01_sub_3'
+  Processing 'b14_DW01_add_3_DW01_add_7'
+  Processing 'b14_DW01_add_4_DW01_add_8'
+  Processing 'b14_DW01_sub_4'
+  Processing 'b14_DW01_sub_5'
+  Processing 'b14_DW01_cmp2_4'
+  Processing 'b14_DW01_cmp6_0_DW01_cmp6_8'
+  Processing 'b14_DW01_add_5_DW01_add_9'
+  Processing 'b14_DW01_add_6_DW01_add_10'
+  Processing 'b14_DW01_sub_6'
+  Processing 'b14_DW01_add_7_DW01_add_11'
+  Processing 'b14_DW01_sub_7'
+  Processing 'b14_DW01_add_8_DW01_add_12'
+  Processing 'b14_DW01_sub_8'
+  Processing 'b14_DW01_sub_9'
+  Processing 'b14_DW01_add_9_DW01_add_13'
+  Processing 'b14_DW01_add_10_DW01_add_14'
+  Processing 'b14_DW01_sub_10'
+  Processing 'b14_DW01_add_11_DW01_add_15'
+  Processing 'b14_DW01_add_12_DW01_add_16'
+  Processing 'b14_DW01_sub_11'
+  Processing 'b14_DW01_cmp2_5'
+
+  Beginning Mapping Optimizations  (Medium effort)
+  -------------------------------
+  Structuring 'b14'
+  Mapping 'b14'
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:11   11667.5      0.00       0.0    9900.4                          
+    0:00:11   11667.5      0.00       0.0    9900.4                          
+    0:00:11   11667.5      0.00       0.0    9900.4                          
+    0:00:11   11667.5      0.00       0.0    9900.4                          
+    0:00:11   11667.5      0.00       0.0    9900.4                          
+    0:00:11   10761.0      0.00       0.0    8598.2                          
+    0:00:11   10760.7      0.00       0.0    8598.2                          
+    0:00:11   10760.7      0.00       0.0    8598.2                          
+    0:00:11   10760.7      0.00       0.0    8598.2                          
+    0:00:11   10760.7      0.00       0.0    8598.2                          
+    0:00:11   10760.7      0.00       0.0    8598.2                          
+    0:00:11   10880.4      0.00       0.0    5783.7                          
+    0:00:12   10968.3      0.00       0.0    3904.9                          
+    0:00:12   11017.9      0.00       0.0    3051.5                          
+    0:00:12   11021.0      0.00       0.0    2796.1                          
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+
+
+
+  Beginning Delay Optimization Phase
+  ----------------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+
+
+  Beginning Design Rule Fixing  (max_transition)  (max_capacitance)
+  ----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:12   11023.0      0.00       0.0    2670.7                          
+    0:00:12   11215.1      0.00       0.0     501.0 N652                     
+    0:00:12   11307.9      0.00       0.0       0.0                          
+
+
+  Beginning Area-Recovery Phase  (cleanup)
+  -----------------------------
+
+                                  TOTAL                                      
+   ELAPSED            WORST NEG   SETUP    DESIGN                            
+    TIME      AREA      SLACK     COST    RULE COST         ENDPOINT         
+  --------- --------- --------- --------- --------- -------------------------
+    0:00:12   11307.9      0.00       0.0       0.0                          
+    0:00:12   11307.9      0.00       0.0       0.0                          
+    0:00:12   11176.0      0.00       0.0       0.0                          
+    0:00:12   11142.9      0.00       0.0       0.0                          
+    0:00:13   11140.4      0.00       0.0       0.0                          
+    0:00:13   11140.4      0.00       0.0       0.0                          
+    0:00:13   11140.4      0.00       0.0       0.0                          
+    0:00:13   11140.4      0.00       0.0       0.0                          
+    0:00:13   11140.4      0.00       0.0       0.0                          
+    0:00:13   11099.5      0.00       0.0       0.0                          
+    0:00:13   11099.5      0.00       0.0       0.0                          
+    0:00:13   11099.5      0.00       0.0       0.0                          
+    0:00:13   11099.5      0.00       0.0       0.0                          
+    0:00:13   11099.5      0.00       0.0       0.0                          
+    0:00:13   11099.5      0.00       0.0       0.0                          
+
+
+Note: Symbol # after min delay cost means estimated hold TNS across all active scenarios 
+
+
+  Optimization Complete
+  ---------------------
+CPU Load: 11%, Ram Free: 13 GB, Swap Free: 1 GB, Work Disk Free: 21 GB, Tmp Disk Free: 15 GB
+Information: Total number of MV cells in the design.
+----------------------------------------------------------------------------------------------------
+ MV Cells                                           Total Number                                   
+----------------------------------------------------------------------------------------------------
+ Level Shifter:                                     0                                             
+ Enable Level Shifter:                              0                                             
+ Isolation Cell:                                    0                                             
+ Retention Cell:                                    0                                             
+ Retention Clamp Cell:                              0                                             
+ Switch Cell:                                       0                                             
+ Always-On Cell:                                    0                                             
+ Repeater Cell:                                     0                                             
+
+----------------------------------------------------------------------------------------------------
+Unmapped MV Cells 
+----------------------------------------------------------------------------------------------------
+0 Isolation Cells are unmapped 
+0 Retention Clamp Cells are unmapped 
+----------------------------------------------------------------------------------------------------
+1
+change_names -hierarchy -rule verilog
+Warning: The specified replacement character (_) is conflicting with the specified allowed or restricted character.   (UCN-4)
+1
+# Partial scan: every flop NOT in scan_ffs.txt is excluded from scan.
+# insert_dft then converts those test-ready flops back to plain flops.
+set fh [open scan_ffs.txt r]
+file15
+set scan_list [split [string trim [read $fh]] "\n"]
+IR_reg_31_
+close $fh
+set scan_ffs {}
+if {[llength $scan_list] > 0} { set scan_ffs [get_cells $scan_list] }
+{IR_reg_31_}
+set nonscan [remove_from_collection [all_registers] $scan_ffs]
+{addr_reg_19_ addr_reg_18_ addr_reg_17_ addr_reg_16_ addr_reg_15_ addr_reg_14_ addr_reg_13_ addr_reg_12_ addr_reg_11_ addr_reg_10_ addr_reg_9_ addr_reg_8_ addr_reg_7_ addr_reg_6_ addr_reg_5_ addr_reg_4_ addr_reg_3_ addr_reg_2_ addr_reg_1_ addr_reg_0_ rd_reg d_reg_0_ d_reg_1_ B_reg wr_reg datao_reg_0_ datao_reg_1_ datao_reg_2_ datao_reg_3_ datao_reg_4_ datao_reg_5_ datao_reg_6_ datao_reg_7_ datao_reg_8_ datao_reg_9_ datao_reg_10_ datao_reg_11_ datao_reg_12_ datao_reg_13_ datao_reg_14_ datao_reg_15_ datao_reg_16_ datao_reg_17_ datao_reg_18_ datao_reg_19_ datao_reg_20_ datao_reg_21_ datao_reg_22_ datao_reg_23_ datao_reg_24_ datao_reg_25_ datao_reg_26_ datao_reg_27_ datao_reg_28_ datao_reg_29_ datao_reg_30_ datao_reg_31_ reg0_reg_31_ reg0_reg_30_ reg0_reg_29_ reg0_reg_28_ reg0_reg_27_ reg0_reg_26_ reg0_reg_25_ reg0_reg_24_ reg0_reg_23_ reg0_reg_22_ reg0_reg_21_ reg0_reg_20_ reg0_reg_19_ reg0_reg_18_ reg0_reg_17_ reg0_reg_16_ reg0_reg_15_ reg0_reg_14_ reg0_reg_13_ reg0_reg_12_ reg0_reg_11_ reg0_reg_10_ reg0_reg_9_ reg0_reg_8_ reg0_reg_7_ reg0_reg_6_ reg0_reg_5_ reg0_reg_4_ reg0_reg_3_ reg0_reg_2_ reg0_reg_1_ reg0_reg_0_ reg1_reg_31_ reg1_reg_30_ reg1_reg_29_ reg1_reg_28_ reg1_reg_27_ reg1_reg_26_ reg1_reg_25_ reg1_reg_24_ reg1_reg_23_ reg1_reg_22_ reg1_reg_21_ ...}
+puts "PSCAN scan=[sizeof_collection $scan_ffs] nonscan=[sizeof_collection $nonscan]"
+PSCAN scan=1 nonscan=214
+if {[sizeof_collection $nonscan] > 0} { set_scan_element false $nonscan }
+1
+# Test protocol: clock = clock (rising edge), reset = async, ACTIVE HIGH
+set test_default_period 100
+100
+set_dft_signal -view existing_dft -type ScanClock -timing {45 55} -port clock
+Accepted dft signal specification for modes: all_dft
+1
+set_dft_signal -view existing_dft -type Reset -active_state 1 -port reset
+Accepted dft signal specification for modes: all_dft
+1
+set_dft_signal -view spec -type ScanDataIn  -port test_si
+Accepted dft signal specification for modes: all_dft
+1
+set_dft_signal -view spec -type ScanDataOut -port test_so
+Accepted dft signal specification for modes: all_dft
+1
+set_dft_signal -view spec -type ScanEnable  -port test_se -active_state 1
+Accepted dft signal specification for modes: all_dft
+1
+create_test_protocol
+In mode: all_dft...
+
+Information: Starting test protocol creation. (TEST-219)
+  ...reading user specified clock signals...
+Information: Identified system/test clock port clock (45.0,55.0). (TEST-265)
+  ...reading user specified asynchronous signals...
+Information: Identified active high asynchronous control port reset. (TEST-266)
+1
+# One scan chain through the selected flops only
+set_scan_configuration -chain_count 1 -clock_mixing no_mix
+Accepted scan configuration for modes: all_dft
+1
+set_scan_path chain1 -scan_data_in test_si -scan_data_out test_so
+Accepted scan path specification for mode: Internal_scan
+1
+dft_drc
+In mode: all_dft...
+  Pre-DFT DRC enabled
+
+Information: Starting test design rule checking. (TEST-222)
+  Loading test protocol
+  ...basic checks...
+  ...basic sequential cell checks...
+  	...checking for scan equivalents...
+  ...checking vector rules...
+  ...checking pre-dft rules...
+
+-----------------------------------------------------------------
+  DRC Report
+
+  Total violations: 0
+
+-----------------------------------------------------------------
+
+
+Test Design rule checking did not find violations
+
+-----------------------------------------------------------------
+  Sequential Cell Report
+
+  0 out of 215 sequential cells have violations
+
+-----------------------------------------------------------------
+
+SEQUENTIAL CELLS WITHOUT VIOLATIONS
+      * 214 cells are valid non-scan cells
+      *   1 cell is a valid scan cell
+
+Information: Test design rule checking completed. (TEST-123)
+1
+preview_dft
+  Information: Using test design rule information from previous dft_drc run.
+  Architecting Scan Chains
+
+****************************************
+Preview_dft report
+For    : 'Insert_dft' command
+Design : b14
+Version: Y-2026.03
+Date   : Sun Dec  6 14:05:31 2026
+****************************************
+
+Number of chains: 1
+Scan methodology: full_scan
+Scan style: multiplexed_flip_flop
+Clock domain: no_mix
+Scan enable: test_se (no hookup pin)
+
+
+Scan chain 'chain1' (test_si --> test_so) contains 1 cell
+
+
+
+************ Test Point Plan Report ************
+Total number of test points  : 0
+Number of Autofix test points: 0
+Number of Wrapper test points: 0
+Number of test modes         : 0
+Number of test point enables : 0
+Number of data sources       : 0
+Number of data sinks         : 0
+**************************************************
+
+1
+insert_dft
+Information: No valid alib found for target library. Proceeding with library analysis. (OPT-1310)
+  Information: Using test design rule information from previous dft_drc run.
+  Architecting Scan Chains
+  Routing Scan Chains
+  Routing Global Signals
+  Mapping New Logic
+Resetting current test mode
+
+1
+set_scan_state scan_existing
+Accepted scan state.
+1
+redirect -tee reports/dft_drc_pscan.rpt {dft_drc -coverage_estimate}
+In mode: Internal_scan...
+  Design has scan chains in this mode
+  Design is scan routed
+  Post-DFT DRC enabled
+
+Information: Starting test design rule checking. (TEST-222)
+  Loading test protocol
+  ...basic checks...
+  ...basic sequential cell checks...
+  ...checking vector rules...
+  ...checking clock rules...
+  ...checking scan chain rules...
+  ...checking scan compression rules...
+  ...checking X-state rules...
+  ...checking tristate rules...
+  ...extracting scan details...
+
+-----------------------------------------------------------------
+Begin Scan chain violations...
+
+ Warning: Nonscan DFF state_reg disturbed during time 45 of shift procedure. (S19-1)
+Information: There are 213 other cells with the same violation. (TEST-171)
+
+Scan chain violations completed...
+-----------------------------------------------------------------
+
+-----------------------------------------------------------------
+  DRC Report
+
+  Total violations: 214
+
+-----------------------------------------------------------------
+
+214 SCAN CHAIN VIOLATIONS
+   214 Nonscan cell disturb violations (S19)
+
+
+Warning: Violations occurred during test design rule checking. (TEST-124)
+
+-----------------------------------------------------------------
+  Sequential Cell Report
+
+  0 out of 215 sequential cells have violations
+
+-----------------------------------------------------------------
+
+SEQUENTIAL CELLS WITHOUT VIOLATIONS
+      * 214 cells are valid non-scan cells
+      *   1 cell is a valid scan cell
+
+Information: Test design rule checking completed. (TEST-123)
+  Running test coverage estimation...
+ 27958 faults were added to fault list.
+ ATPG performed for stuck fault model using internal pattern source.
+ ----------------------------------------------------------
+ #patterns     #faults     #ATPG faults  test      process
+ stored     detect/active  red/au/abort  coverage  CPU time
+ ---------  -------------  ------------  --------  --------
+ Begin deterministic ATPG: #uncollapsed_faults=124, abort_limit=10...
+ 0              10      0       1/109/0     0.15%      0.00
+ 
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                           0
+ -----------------------------------------------
+ 
+
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT         42
+ Possibly detected                PT          0
+ Undetectable                     UD        113
+ ATPG untestable                  AU      27803
+ Not detected                     ND          0
+ -----------------------------------------------
+ total faults                             27958
+ test coverage                             0.15%
+ -----------------------------------------------
+  Information: The test coverage above may be inferior
+               than the real test coverage with customized
+               protocol and test simulation library.
+1
+# Reports (A for the metric = "Total area" in area_pscan.rpt)
+redirect -tee reports/area_pscan.rpt {report_area}
+ 
+****************************************
+Report : area
+Design : b14
+Version: Y-2026.03
+Date   : Sun Dec  6 14:06:10 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed32lvt_tt0p85v25c (File: /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/db_nldm/saed32lvt_tt0p85v25c.db)
+
+Number of ports:                         2212
+Number of nets:                          5931
+Number of cells:                         3527
+Number of combinational cells:           3262
+Number of sequential cells:               215
+Number of macros/black boxes:               0
+Number of buf/inv:                        750
+Number of references:                      67
+
+Combinational area:               9132.410458
+Buf/Inv area:                     1072.233546
+Noncombinational area:            1531.980059
+Macro/Black Box area:                0.000000
+Net Interconnect area:            2859.955814
+
+Total cell area:                 10664.390517
+Total area:                      13524.346331
+1
+report_scan_path -view existing_dft -chain all > reports/chain_pscan.rpt
+report_reference > reports/ref_pscan.rpt
+# Outputs for TetraMax
+change_names -hierarchy -rule verilog
+1
+write -format verilog -hierarchy -output b14_pscan.vg
+Writing verilog file '/userspace/ashebani/ece553/Project/part2/runs/one_IR_reg_31_k001/b14_pscan.vg'.
+1
+set test_stil_netlist_format verilog
+verilog
+write_test_protocol -output b14_pscan.stil
+Writing test protocol file '/userspace/ashebani/ece553/Project/part2/runs/one_IR_reg_31_k001/b14_pscan.stil' for mode 'Internal_scan'...
+1
+exit
+
+Memory usage for this session 257 Mbytes.
+Memory usage for this session including child processes 257 Mbytes.
+CPU usage for this session 45 seconds ( 0.01 hours ).
+Elapsed time for this session 61 seconds ( 0.02 hours ).
+
+Thank you...

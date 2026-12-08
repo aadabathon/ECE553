@@ -1,0 +1,452 @@
+WARNING:  $SYNOPSYS and $SYNOPSYS_TMAX are set differently, using $SYNOPSYS_TMAX
+WARNING:      SYNOPSYS_TMAX = /srv/auto/apps/synopsys-2026/txs/Y-2026.03
+WARNING:      SYNOPSYS      = /srv/auto/apps/synopsys-2026/syn/Y-2026.03
+
+                             Synopsys TestMAX (TM) 
+                                  TetraMAX (R)
+
+                 Version Y-2026.03 for linux64 - Feb 24, 2026  
+
+                    Copyright (c) 1996 - 2026 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+
+ Tcl mode is on by default. Use -notcl to run in native mode.
+ Executing startup file "/srv/auto/apps/synopsys-2026/txs/Y-2026.03/admin/setup/tmaxtcl.rc".
+# tmax_pscan.tcl -- ECE553 F26 Project Part 2: stuck-at ATPG for partial-scan b14
+# Run from the same folder, after synthesis_pscan.tcl:
+#   synopsys-run tmax -shell tmax_pscan.tcl | tee tmax_pscan.log
+# Optional env var CC (used by explore_k.sh): fast-sequential capture cycles.
+#   CC=0 -> basic-scan ATPG only (plain flops are uncontrollable X sources)
+#   CC=d -> basic-scan, then fast-sequential ATPG with up to d capture clocks
+#           per pattern, so values can travel through the plain flops
+# Netlist + SAED32 LVT cell models
+read_netlist b14_pscan.vg
+ Begin reading netlist ( b14_pscan.vg )...
+ End parsing Verilog file b14_pscan.vg with 0 errors.
+ End reading netlist: #modules=71, top=b14, #lines=5684, CPU_time=0.04 sec, Memory=2MB
+read_netlist /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v -library
+ Begin reading netlist ( /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v )...
+ End parsing Verilog file /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v with 0 errors.
+ End reading netlist: #modules=330, top=saed32_xbuf_LVT, #lines=30008, CPU_time=0.07 sec, Memory=2MB
+run_build_model b14
+ ------------------------------------------------------------------------------
+ Begin build model for topcut = b14 ...
+ ------------------------------------------------------------------------------
+ There were 9535 primitives and 229 faultable pins removed during model optimizations
+ Warning: Rule B7 (undriven module output pin) was violated 27 times.
+ Warning: Rule B8 (unconnected module input pin) was violated 181 times.
+ Warning: Rule B10 (unconnected module internal net) was violated 23 times.
+ Warning: Rule N20 (underspecified UDP) was violated 1 times.
+ End build model: #primitives=9672, CPU_time=0.01 sec, Memory=4MB
+ ------------------------------------------------------------------------------
+ Begin learning analyses...
+ End learning analyses, total learning CPU time=0.02 sec.
+ ------------------------------------------------------------------------------
+# Scan DRC using the test protocol written by DFT Compiler
+set_drc b14_pscan.stil
+run_drc
+ ------------------------------------------------------------------------------
+ Begin scan design rules checking...
+ ------------------------------------------------------------------------------
+ Begin reading test protocol file b14_pscan.stil...
+ End parsing STIL file b14_pscan.stil with 0 errors.
+ Test protocol file reading completed, CPU time=0.05 sec.
+ ------------------------------------------------------------------------------
+ Begin simulating test protocol procedures...
+ Test protocol simulation completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin scan chain operation checking...
+ Chain chain1 successfully traced with 112 scan_cells.
+ Warning: Rule S19 (nonscan cell disturb) was violated 103 times.
+ Scan chain operation checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin clock rules checking...
+ Clock rules checking completed, CPU time=0.00 sec.
+ Performing clock grouping analysis for 2 clocks.
+ Clock grouping results: #pairs=0, #groups=0, #serial_pairs=0, #disturbed_pairs=0, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin tracing connection cones...
+ Tracing connection cones completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin nonscan rules checking...
+ Nonscan cell summary: #DFF=103  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+ Nonscan behavior:  #LE=103
+ Nonscan rules checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin DRC dependent learning...
+ Fast-sequential depth results: control=2(9574), observe=1(9401), detect=2(9574), CPU time=0.00 sec
+ DRC dependent learning completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin set operation for load unload constant latches...
+ Set operation for load unload constant latches completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ DRC Summary Report
+ ------------------------------------------------------------------------------
+ Warning: Rule S19 (nonscan cell disturb) was violated 103 times.
+ There were 103 violations that occurred during DRC process.
+ Design rules checking was successful, total CPU time=0.06 sec.
+ ------------------------------------------------------------------------------
+# Fault list: all stuck-at faults
+set_faults -model stuck
+add_faults -all
+ 28398 faults were added to fault list.
+# ATPG settings (same compaction recipe as Part 1)
+set cc 0
+0
+if {[info exists env(CC)]} { set cc $env(CC) }
+4
+set_atpg -abort_limit 100 -merge high -fill adjacent -capture_cycles $cc
+run_atpg -auto_compression
+ 
+ ***********************************************************
+ *  NOTICE:  The following DRC violations were previously  *
+ *  encountered. The presence of these violations is an    *
+ *  indicator that it is possible that the ATPG patterns   *
+ *  created during this process may fail in simulation.    *
+ *                                                         *
+ *  Rules:  N20                                            *
+ ***********************************************************
+ ATPG performed for stuck fault model using internal pattern source.
+ ----------------------------------------------------------
+ #patterns     #faults     #ATPG faults  test      process
+ stored     detect/active  red/au/abort  coverage  CPU time
+ ---------  -------------  ------------  --------  --------
+ Begin deterministic ATPG: #uncollapsed_faults=27335, abort_limit=100...
+ 32          10267   6898         0/2/2    39.80%      0.13
+ 64           2949   3939        0/11/4    50.20%      0.18
+ Local redundancy analysis results: #redundant_faults=39, CPU_time=0.00 sec
+ 96           1241   2626        0/23/7    54.71%      0.23
+ 128           523   2076       1/39/15    56.70%      0.26
+ 160           242   1799       1/63/22    57.59%      0.29
+ 190           139   1597       1/99/27    58.23%      0.32
+ 222            78   1044     1/373/186    58.57%      0.51
+ 254            65    890     5/447/187    58.79%      0.53
+ 266            32    448     7/701/193    58.92%      0.59
+ Begin fast-seq ATPG: #uncollapsed_faults=11736, abort_limit=100, depth=4...
+ 267           780  10956         0/0/0    62.54%      0.64
+ 268           274  10682        0/0/10    63.58%      0.68
+ 269           382  10300        0/0/18    64.91%      0.71
+ 270            78  10222        0/0/18    65.20%      0.73
+ 271           392   9830        0/0/28    66.49%      0.77
+ 272           154   9676        0/0/31    67.01%      0.78
+ 273            48   9628        0/0/61    67.21%      0.84
+ 274           184   9444        0/0/68    67.74%      0.86
+ 275            91   9353        0/0/68    68.06%      0.88
+ 276           105   9248       0/0/112    68.74%      0.97
+ 277           112   9136       0/0/113    69.43%      1.00
+ 278           131   9005       0/0/127    69.93%      1.04
+ 279           100   8905       0/0/127    70.30%      1.06
+ 280            92   8813       0/0/128    70.65%      1.17
+ 281           454   8359       0/0/140    72.20%      1.29
+ 282           265   8094       0/0/147    73.19%      1.32
+ 283            53   8041       0/0/153    73.38%      1.35
+ 284           139   7902       0/0/167    73.88%      1.40
+ 285            54   7848       0/0/170    74.10%      1.41
+ 286            26   7822       0/0/171    74.19%      1.43
+ 287             1   7821       0/0/172    74.27%      1.44
+ 288             3   7818       0/0/172    74.35%      1.46
+ 289             3   7815       0/0/172    74.36%      1.47
+ 290            41   7774       0/0/177    74.51%      1.50
+ 291            17   7757       0/0/177    74.66%      1.51
+ 292            10   7747       0/0/177    74.74%      1.52
+ 293            30   7717       0/0/177    74.90%      1.54
+ 294           168   7549       0/0/179    75.74%      1.57
+ 295            71   7478       0/0/180    76.04%      1.59
+ 296            97   7381       0/0/180    76.40%      1.60
+ 297            37   7344       0/0/181    76.60%      1.63
+ 298            17   7327       0/0/181    76.65%      1.64
+ 299            15   7312       0/0/182    76.73%      1.66
+ 300            88   7224       0/0/188    77.25%      1.70
+ 301            54   7170       0/0/188    77.45%      1.71
+ 302            38   7132       0/0/188    77.57%      1.72
+ 303            13   7119       0/0/189    77.62%      1.74
+ 304           108   7011       0/0/189    77.97%      1.75
+ 305            14   6997       0/0/191    78.01%      1.76
+ 306            15   6982       0/0/192    78.07%      1.78
+ 307            35   6947       0/0/196    78.19%      1.80
+ 308             6   6941       0/0/198    78.22%      1.81
+ 309            16   6925       0/0/198    78.29%      1.82
+ 310           102   6823       0/0/198    78.53%      1.84
+ 311            35   6788       0/0/198    78.68%      1.85
+ 312            97   6691       0/0/201    79.05%      1.87
+ 313            44   6647       0/0/201    79.29%      1.88
+ 314            51   6596       0/0/201    79.49%      1.89
+ 315            42   6554       0/0/236    79.69%      1.97
+ 316            94   6460       0/0/253    80.03%      2.02
+ 317            12   6448       0/0/279    80.07%      2.07
+ 318            66   6382       0/0/384    80.34%      2.28
+ 319           136   6246       0/0/433    80.78%      2.39
+ 320            36   6210       0/0/435    80.91%      2.40
+ 321            94   6116       0/0/435    81.24%      2.41
+ 322            53   6063       0/0/491    81.44%      2.53
+ 323            30   6033       0/0/501    81.54%      2.56
+ 324            14   6019       0/0/804    81.57%      3.01
+ 325            16   6003       0/0/815    81.61%      3.04
+ 326             7   5996       0/0/819    81.66%      3.05
+ 327            26   5970       0/0/822    81.71%      3.07
+ 328            23   5947       0/0/830    81.77%      3.09
+ 329            53   5894       0/0/833    81.89%      3.11
+ 330            48   5846       0/0/860    82.01%      3.16
+ 331            28   5818       0/0/874    82.06%      3.19
+ 332            15   5803       0/0/876    82.13%      3.21
+ 333            32   5771       0/0/891    82.25%      3.24
+ 334            28   5743       0/0/896    82.31%      3.27
+ 335            82   5661       0/0/899    82.56%      3.28
+ 336            29   5632       0/0/899    82.63%      3.30
+ 337            31   5601       0/0/909    82.69%      3.33
+ 338            38   5563       0/0/912    82.77%      3.35
+ 339            34   5529       0/0/925    82.83%      3.38
+ 340            44   5485       0/0/956    82.94%      3.44
+ 341             5   5480       0/0/957    82.95%      3.45
+ 342             6   5474       0/0/963    82.96%      3.47
+ 343            16   5458       0/0/964    83.00%      3.49
+ 344            32   5426      0/0/1084    83.09%      3.65
+ 345             3   5423      0/0/1089    83.10%      3.67
+ 346            10   5413      0/0/1119    83.13%      3.72
+ 347            26   5387      0/0/1121    83.21%      3.73
+ 348            11   5376      0/0/1121    83.25%      3.74
+ 349            13   5363      0/0/1121    83.28%      3.75
+ 350            68   5295      0/0/1142    83.47%      3.78
+ 351            24   5271      0/0/1144    83.55%      3.89
+ 352             7   5262      0/2/1153    83.58%      3.99
+ 353             5   5257      0/2/1153    83.60%      3.99
+ 354            25   5232      0/2/1154    83.69%      4.09
+ 355             1   5231      0/2/1159    83.69%      4.10
+ 356            32   5199      0/2/1164    83.77%      4.86
+ 357            70   5129      0/2/1164    83.93%      4.87
+ 358             3   5126      0/2/1210    83.94%      5.10
+ 359           150   4976      0/2/1210    84.45%      5.18
+ 360            20   4956      0/2/1210    84.51%      5.29
+ 361             8   4947      0/3/1210    84.54%      5.36
+ 362            12   4934      0/4/1210    84.59%      5.48
+ 363             0   4928     0/10/1210    84.68%      5.58
+ 364            61   4867     0/10/1210    84.87%      5.74
+ 365             6   4861     0/10/1210    84.89%      5.75
+ 366             6   4854     0/11/1210    84.91%      5.84
+ 367             1   4846     0/18/1210    84.92%      5.87
+ 368            30   4815     0/19/1210    85.03%      6.13
+ 369             2   4799     0/33/1212    85.04%      6.45
+ 370             2   4787     0/43/1214    85.04%      6.57
+ 371             6   4771     0/53/1218    85.06%      6.88
+ 372            16   4721     0/87/1233    85.12%      7.86
+ 373            10   4682    0/116/1245    85.16%      8.70
+ 374            49   4633    0/116/1246    85.30%      8.91
+ 375             4   4629    0/116/1246    85.31%      8.92
+ 376            18   4611    0/116/1246    85.38%      9.02
+ 377             1   4605    0/121/1250    85.38%      9.13
+ 378             1   4602    0/123/1253    85.40%      9.38
+ 379             1   4597    0/127/1255    85.40%      9.47
+ 380            36   4561    0/127/1330    85.53%      9.90
+ 381             8   4553    0/127/1330    85.56%      9.93
+ 382            36   4517    0/127/1330    85.68%      9.95
+ 383             4   4513    0/127/1330    85.70%     10.04
+ 384             1   4512    0/127/1330    85.70%     10.06
+ 385            29   4483    0/127/1330    85.77%     10.07
+ 386            11   4472    0/127/1332    85.81%     10.08
+ 387            15   4457    0/127/1338    85.85%     10.19
+ 388            13   4443    0/128/1342    85.97%     10.29
+ 389            10   4424    0/137/1384    86.01%     10.37
+ 390            12   4412    0/137/1385    86.06%     10.38
+ 391             4   4408    0/137/1385    86.19%     10.38
+ 392             8   4400    0/137/1385    86.22%     10.39
+ 393            78   4322    0/137/1386    86.49%     10.40
+ 394             7   4315    0/137/1387    86.51%     10.41
+ 395             4   4311    0/137/1387    86.53%     10.41
+ 396             5   4306    0/137/1391    86.55%     10.43
+ 397             4   4302    0/137/1392    86.57%     10.45
+ 398             7   4295    0/137/1396    86.60%     10.46
+ 399             4   4291    0/137/1403    86.61%     10.48
+ 400             4   4287    0/137/1405    86.63%     10.50
+ 401             2   4285    0/137/1408    86.63%     10.51
+ 402            15   4270    0/137/1409    86.68%     10.53
+ 403            13   4257    0/137/1409    86.73%     10.54
+ 404             8   4249    0/137/1409    86.76%     10.54
+ 405             6   4243    0/137/1409    86.78%     10.55
+ 406             5   4238    0/137/1409    86.80%     10.55
+ 407            34   4204    0/137/1412    86.86%     10.57
+ 408             4   4200    0/137/1415    86.89%     10.58
+ 409             6   4194    0/137/1415    86.91%     10.59
+ 410             5   4189    0/137/1415    86.92%     10.60
+ 411            23   4166    0/137/1419    87.00%     10.61
+ 412             1   4165    0/137/1432    87.01%     10.65
+ 413             5   4160    0/137/1432    87.02%     10.65
+ 414             1   4159    0/137/1433    87.03%     10.66
+ 415            22   4137    0/137/1434    87.07%     10.67
+ 416             6   4131    0/137/1434    87.09%     10.67
+ 417             5   4126    0/137/1435    87.11%     10.68
+ 418             1   4125    0/137/1437    87.12%     10.70
+ 419             4   4121    0/137/1437    87.13%     10.71
+ 420             1   4120    0/137/1439    87.14%     10.72
+ 421             7   4113    0/137/1440    87.16%     10.73
+ 422             1   4112    0/137/1441    87.17%     10.74
+ 423             2   4110    0/137/1443    87.21%     10.75
+ 424             1   4109    0/137/1445    87.21%     10.76
+ 425             1   4108    0/137/1448    87.21%     10.77
+ 426             1   4107    0/137/1448    87.22%     10.78
+ 427             4   4103    0/137/1448    87.23%     10.78
+ 428             4   4099    0/137/1449    87.24%     10.79
+ 429             3   4096    0/137/1449    87.26%     10.80
+ 430             5   4091    0/137/1449    87.27%     10.80
+ 431             4   4087    0/137/1451    87.29%     10.81
+ 432             7   4080    0/137/1456    87.35%     10.83
+ 433             7   4073    0/137/1456    87.37%     10.84
+ 434             3   4070    0/137/1463    87.38%     10.87
+ 435             5   4065    0/137/1463    87.40%     10.88
+ 436             9   4056    0/137/1467    87.44%     10.89
+ 437             7   4049    0/137/1467    87.46%     10.90
+ 438             5   4044    0/137/1470    87.48%     10.91
+ 439             5   4039    0/137/1470    87.50%     10.91
+ 440             4   4035    0/137/1470    87.51%     10.92
+ 441             6   4029    0/137/1475    87.53%     10.94
+ 442            43   3986    0/137/1479    87.68%     10.96
+ 443             2   3984    0/137/1479    87.70%     10.96
+ 444             2   3982    0/137/1479    87.71%     10.97
+ 445            53   3929    0/137/1483    87.88%     10.99
+ 446            20   3909    0/137/1484    87.94%     11.00
+ 447             4   3905    0/137/1484    87.95%     11.00
+ 448            27   3878    0/137/1489    88.05%     11.04
+ 449            14   3864    0/137/1493    88.10%     11.05
+ 450             2   3862    0/137/1498    88.11%     11.08
+ 451             4   3858    0/137/1498    88.12%     11.09
+ 452             9   3849    0/137/1499    88.15%     11.09
+ 453            55   3794    0/137/1499    88.31%     11.10
+ 454             3   3791    0/137/1507    88.33%     11.14
+ 455             6   3785    0/137/1508    88.36%     11.15
+ 456             2   3783    0/137/1510    88.37%     11.17
+ 457             2   3781    0/137/1511    88.38%     11.18
+ 458             2   3779    0/137/1517    88.39%     11.21
+ 459             2   3777    0/137/1517    88.40%     11.21
+ 460             2   3775    0/137/1519    88.41%     11.23
+ 461             1   3770    0/138/1528    88.41%     11.25
+ 462             4   3766    0/138/1532    88.42%     11.27
+ 463             3   3763    0/138/1534    88.43%     11.28
+ 464             4   3759    0/138/1534    88.43%     11.29
+ 465             2   3757    0/138/1537    88.44%     11.31
+ 466             4   3753    0/138/1543    88.45%     11.33
+ 467             5   3748    0/138/1546    88.45%     11.35
+ 468             6   3742    0/138/1556    88.47%     11.41
+ 469            14   3728    0/138/1586    88.51%     11.49
+ 470            38   3690    0/138/1605    88.64%     11.53
+ 471            10   3680    0/138/1620    88.66%     11.57
+ 472             4   3676    0/138/1622    88.68%     11.58
+ 473            12   3664    0/138/1653    88.72%     11.64
+ 474            33   3631    0/138/1683    88.83%     11.70
+ 475            17   3614    0/138/1709    88.89%     11.75
+ 476            40   3574    0/138/1772    89.06%     11.86
+ 477            27   3547    0/138/1805    89.15%     11.91
+ 478            14   3533    0/138/1821    89.19%     11.95
+ 479             2   3531    0/138/2038    89.19%     12.30
+ 480            35   3496    0/138/2043    89.27%     12.31
+ 481             8   3488    0/138/2055    89.28%     12.34
+ 482             8   3480    0/138/2059    89.30%     12.35
+ 483             4   3476    0/138/2064    89.31%     12.36
+ 484             4   3472    0/138/2064    89.32%     12.37
+ 485            15   3457    0/138/2082    89.35%     12.41
+ 486            21   3436    0/138/2085    89.41%     12.42
+ 487            37   3399    0/138/2099    89.50%     12.45
+ 488             9   3390    0/138/2102    89.51%     12.46
+ 489            25   3365    0/138/2104    89.56%     12.48
+ 490            19   3346    0/138/2108    89.59%     12.49
+ 491            33   3313    0/138/2118    89.66%     12.52
+ 492             4   3309    0/138/2151    89.67%     12.58
+ 493             1   3308    0/138/2153    89.67%     12.59
+ 494             2   3306    0/138/2190    89.68%     12.64
+ 495             4   3302    0/138/2190    89.68%     12.65
+ 496             1   3301    0/138/2190    89.68%     12.65
+ 497             1   3284    8/146/2217    89.71%     12.73
+ 498            31   3253    8/146/2228    89.77%     12.75
+ 499            18   3229    8/152/2234    89.83%     12.78
+ 500             2   3137    8/242/2235    89.84%     12.80
+ 501            20   3115    8/244/2235    89.90%     12.80
+ 502             1   3112    8/246/2237    89.90%     12.81
+ 503             9   3103    8/246/2238    89.93%     12.81
+ 504             1   3102    8/246/2239    89.94%     12.82
+ 505             1   3101    8/246/2239    89.94%     12.83
+ 506             3   3098    8/246/2250    89.95%     12.87
+ 507             2   3096    8/246/2270    89.96%     12.93
+ 508             2   3094    8/246/2270    89.96%     12.94
+ 509             2   3092    8/246/2270    89.97%     12.94
+ 510             2   3090    8/246/2270    89.98%     12.94
+ 511             1   3089    8/246/2270    89.98%     12.94
+ 512             1   3088    8/246/2270    89.98%     12.95
+ 513             0   3088    8/246/2270    90.09%     12.95
+ 514            18   3070    8/246/2270    90.12%     12.96
+ 515             0   3070    8/246/2271    90.14%     12.97
+ 516             3   3067    8/246/2288    90.15%     13.04
+ 517             1   3066    8/246/2292    90.15%     13.05
+ 518            34   3029    8/249/2311    90.22%     13.12
+ 519             3   3026    8/249/2312    90.23%     13.13
+ 
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT      24992
+ Possibly detected                PT       1030
+ Undetectable                     UD        128
+ ATPG untestable                  AU        252
+ Not detected                     ND       1996
+ -----------------------------------------------
+ total faults                             28398
+ test coverage                            90.23%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                         519
+     #basic_scan patterns                   266
+     #fast_sequential patterns              253
+ -----------------------------------------------
+            CPU Usage Summary Report
+ -----------------------------------------------
+ Total CPU time                           13.13
+ -----------------------------------------------
+# Reports
+set_faults -summary verbose
+set_faults -report uncollapsed
+report_summaries
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT      24992
+   detected_by_simulation         DS     (23986)
+   detected_by_implication        DI      (1006)
+ Possibly detected                PT       1030
+   not_analyzed-pos_detected      NP      (1030)
+ Undetectable                     UD        128
+   undetectable-tied              UT        (48)
+   undetectable-blocked           UB         (8)
+   undetectable-redundant         UR        (72)
+ ATPG untestable                  AU        252
+   atpg_untestable-not_detected   AN       (252)
+ Not detected                     ND       1996
+   not-controlled                 NC        (19)
+   not-observed                   NO      (1977)
+ -----------------------------------------------
+ total faults                             28398
+ test coverage                            90.23%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                         519
+     #basic_scan patterns                   266
+     #fast_sequential patterns              253
+ -----------------------------------------------
+# Final patterns, binary format
+write_patterns b14_pattern_pscan.v -format binary -replace
+ End writing file 'b14_pattern_pscan.v' with 519 patterns, File_size = 142132, CPU_time = 0.0 sec.
+exit

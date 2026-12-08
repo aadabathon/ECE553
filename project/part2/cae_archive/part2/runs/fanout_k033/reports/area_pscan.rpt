@@ -1,0 +1,31 @@
+ 
+****************************************
+Report : area
+Design : b14
+Version: Y-2026.03
+Date   : Sun Dec  6 13:53:09 2026
+****************************************
+
+Information: Updating design information... (UID-85)
+Library(s) Used:
+
+    saed32lvt_tt0p85v25c (File: /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/db_nldm/saed32lvt_tt0p85v25c.db)
+
+Number of ports:                         2212
+Number of nets:                          5931
+Number of cells:                         3527
+Number of combinational cells:           3262
+Number of sequential cells:               215
+Number of macros/black boxes:               0
+Number of buf/inv:                        750
+Number of references:                      67
+
+Combinational area:               9132.410458
+Buf/Inv area:                     1072.233546
+Noncombinational area:            1597.040926
+Macro/Black Box area:                0.000000
+Net Interconnect area:            2892.648487
+
+Total cell area:                 10729.451384
+Total area:                      13622.099871
+1

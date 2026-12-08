@@ -1,0 +1,14 @@
+cc10_a100_ac TC= 63.76%  N= 115  (20s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+cc10_a10_ac TC= 52.46%  N=  91  (9s)  set_atpg -abort_limit 10 -fill adjacent -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+cc10_a1000_ac TC= 70.30%  N= 122  (74s)  set_atpg -abort_limit 1000 -fill adjacent -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+cc10_a100_opt TC=  0.11%  N=   0  (0s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 10 | run_atpg -optimize_patterns | rand 0
+cc10_a100_pl TC= 40.93%  N=  79  (28s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 10 | run_atpg  | rand 0
+cc10_a100_fR TC= 61.21%  N= 109  (19s)  set_atpg -abort_limit 100 -fill random -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+cc10_a100_f0 TC= 58.79%  N= 107  (19s)  set_atpg -abort_limit 100 -fill 0 -merge high -capture_cycles 10 | run_atpg -auto_compression | rand 0
+cc9_a100_ac TC= 64.93%  N= 112  (17s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 9 | run_atpg -auto_compression | rand 0
+cc7_a100_ac TC= 62.75%  N= 123  (17s)  set_atpg -abort_limit 100 -fill adjacent -merge high -capture_cycles 7 | run_atpg -auto_compression | rand 0
+cc10_a1000_ac TC= 73.26%  N= 125  (73s)  set_atpg -abort_limit 1000 -merge high -fill adjacent -capture_cycles 10 | run_atpg -auto_compression | rand 0
+cc9_a1000_ac TC= 67.13%  N= 120  (74s)  set_atpg -abort_limit 1000 -merge high -fill adjacent -capture_cycles 9 | run_atpg -auto_compression | rand 0
+cc8_a1000_ac TC= 68.97%  N= 132  (75s)  set_atpg -abort_limit 1000 -merge high -fill adjacent -capture_cycles 8 | run_atpg -auto_compression | rand 0
+cc10_a300_ac TC= 62.92%  N= 111  (33s)  set_atpg -abort_limit 300 -merge high -fill adjacent -capture_cycles 10 | run_atpg -auto_compression | rand 0
+cc10_a3000_ac TC= 72.20%  N= 141  (189s)  set_atpg -abort_limit 3000 -merge high -fill adjacent -capture_cycles 10 | run_atpg -auto_compression | rand 0

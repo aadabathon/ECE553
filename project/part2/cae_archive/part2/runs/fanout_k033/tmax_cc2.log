@@ -1,0 +1,246 @@
+WARNING:  $SYNOPSYS and $SYNOPSYS_TMAX are set differently, using $SYNOPSYS_TMAX
+WARNING:      SYNOPSYS_TMAX = /srv/auto/apps/synopsys-2026/txs/Y-2026.03
+WARNING:      SYNOPSYS      = /srv/auto/apps/synopsys-2026/syn/Y-2026.03
+
+                             Synopsys TestMAX (TM) 
+                                  TetraMAX (R)
+
+                 Version Y-2026.03 for linux64 - Feb 24, 2026  
+
+                    Copyright (c) 1996 - 2026 Synopsys, Inc.
+   This software and the associated documentation are proprietary to Synopsys,
+ Inc. This software may only be used in accordance with the terms and conditions
+ of a written license agreement with Synopsys, Inc. All other use, reproduction,
+   or distribution of this software is strictly prohibited.  Licensed Products
+     communicate with Synopsys servers for the purpose of providing software
+    updates, detecting software piracy and verifying that customers are using
+    Licensed Products in conformity with the applicable License Key for such
+  Licensed Products. Synopsys will use information gathered in connection with
+    this process to deliver software updates and pursue software pirates and
+                                   infringers.
+
+ Inclusivity & Diversity - Visit SolvNetPlus to read the "Synopsys Statement on
+            Inclusivity and Diversity" (Refer to article 000036315 at
+                        https://solvnetplus.synopsys.com)
+
+
+ Tcl mode is on by default. Use -notcl to run in native mode.
+ Executing startup file "/srv/auto/apps/synopsys-2026/txs/Y-2026.03/admin/setup/tmaxtcl.rc".
+# tmax_pscan.tcl -- ECE553 F26 Project Part 2: stuck-at ATPG for partial-scan b14
+# Run from the same folder, after synthesis_pscan.tcl:
+#   synopsys-run tmax -shell tmax_pscan.tcl | tee tmax_pscan.log
+# Optional env var CC (used by explore_k.sh): fast-sequential capture cycles.
+#   CC=0 -> basic-scan ATPG only (plain flops are uncontrollable X sources)
+#   CC=d -> basic-scan, then fast-sequential ATPG with up to d capture clocks
+#           per pattern, so values can travel through the plain flops
+# Netlist + SAED32 LVT cell models
+read_netlist b14_pscan.vg
+ Begin reading netlist ( b14_pscan.vg )...
+ End parsing Verilog file b14_pscan.vg with 0 errors.
+ End reading netlist: #modules=71, top=b14, #lines=5689, CPU_time=0.04 sec, Memory=2MB
+read_netlist /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v -library
+ Begin reading netlist ( /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v )...
+ End parsing Verilog file /srv/auto/apps/saed32_edk/2023/lib/stdcell_lvt/verilog/saed32nm_lvt.v with 0 errors.
+ End reading netlist: #modules=330, top=saed32_xbuf_LVT, #lines=30008, CPU_time=0.06 sec, Memory=2MB
+run_build_model b14
+ ------------------------------------------------------------------------------
+ Begin build model for topcut = b14 ...
+ ------------------------------------------------------------------------------
+ There were 8745 primitives and 229 faultable pins removed during model optimizations
+ Warning: Rule B7 (undriven module output pin) was violated 27 times.
+ Warning: Rule B8 (unconnected module input pin) was violated 181 times.
+ Warning: Rule B10 (unconnected module internal net) was violated 23 times.
+ Warning: Rule N20 (underspecified UDP) was violated 1 times.
+ End build model: #primitives=9593, CPU_time=0.01 sec, Memory=4MB
+ ------------------------------------------------------------------------------
+ Begin learning analyses...
+ End learning analyses, total learning CPU time=0.02 sec.
+ ------------------------------------------------------------------------------
+# Scan DRC using the test protocol written by DFT Compiler
+set_drc b14_pscan.stil
+run_drc
+ ------------------------------------------------------------------------------
+ Begin scan design rules checking...
+ ------------------------------------------------------------------------------
+ Begin reading test protocol file b14_pscan.stil...
+ End parsing STIL file b14_pscan.stil with 0 errors.
+ Test protocol file reading completed, CPU time=0.05 sec.
+ ------------------------------------------------------------------------------
+ Begin simulating test protocol procedures...
+ Test protocol simulation completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin scan chain operation checking...
+ Chain chain1 successfully traced with 33 scan_cells.
+ Warning: Rule S19 (nonscan cell disturb) was violated 182 times.
+ Scan chain operation checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin clock rules checking...
+ Clock rules checking completed, CPU time=0.00 sec.
+ Performing clock grouping analysis for 2 clocks.
+ Clock grouping results: #pairs=0, #groups=0, #serial_pairs=0, #disturbed_pairs=0, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin tracing connection cones...
+ Tracing connection cones completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin nonscan rules checking...
+ Nonscan cell summary: #DFF=182  #DLAT=0  #RAM_outs=0  tla_usage_type=none
+ Nonscan behavior:  #LE=182
+ Nonscan rules checking completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin DRC dependent learning...
+ Fast-sequential depth results: control=2(9512), observe=3(6803), detect=4(6781), CPU time=0.00 sec
+ DRC dependent learning completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ Begin set operation for load unload constant latches...
+ Set operation for load unload constant latches completed, CPU time=0.00 sec.
+ ------------------------------------------------------------------------------
+ DRC Summary Report
+ ------------------------------------------------------------------------------
+ Warning: Rule S19 (nonscan cell disturb) was violated 182 times.
+ There were 182 violations that occurred during DRC process.
+ Design rules checking was successful, total CPU time=0.06 sec.
+ ------------------------------------------------------------------------------
+# Fault list: all stuck-at faults
+set_faults -model stuck
+add_faults -all
+ 28082 faults were added to fault list.
+# ATPG settings (same compaction recipe as Part 1)
+set cc 0
+0
+if {[info exists env(CC)]} { set cc $env(CC) }
+2
+set_atpg -abort_limit 100 -merge high -fill adjacent -capture_cycles $cc
+run_atpg -auto_compression
+ 
+ ***********************************************************
+ *  NOTICE:  The following DRC violations were previously  *
+ *  encountered. The presence of these violations is an    *
+ *  indicator that it is possible that the ATPG patterns   *
+ *  created during this process may fail in simulation.    *
+ *                                                         *
+ *  Rules:  N20                                            *
+ ***********************************************************
+ ATPG performed for stuck fault model using internal pattern source.
+ ----------------------------------------------------------
+ #patterns     #faults     #ATPG faults  test      process
+ stored     detect/active  red/au/abort  coverage  CPU time
+ ---------  -------------  ------------  --------  --------
+ Begin deterministic ATPG: #uncollapsed_faults=23885, abort_limit=100...
+ 17           1106    189         0/5/0     5.03%      0.01
+ 41             81      0       1/108/0     5.32%      0.01
+ Begin fast-seq ATPG: #uncollapsed_faults=22697, abort_limit=100, depth=2...
+ 42             71   6050      0/9588/0     5.57%      0.62
+ 43             90   5960      0/9588/0     5.89%      0.64
+ 44             33   5924      0/9590/0     6.01%      0.67
+ 45            104   5427      0/9982/0     6.38%      0.70
+ 46            120   5015     0/10245/0     6.81%      0.72
+ 47            299   4703     0/10258/0     7.88%      0.75
+ 48             25   4671    0/10262/26     7.97%      0.78
+ 49            104   4567    0/10262/26     8.34%      0.80
+ 50            205   4360    0/10264/26     9.07%      0.82
+ 51            248   3222    0/10717/26     9.96%      0.86
+ 52             10   2889    0/10928/26    10.00%      0.89
+ 53            201   2685    1/10930/26    10.72%      0.91
+ 54            119   2563    2/10932/26    11.14%      0.92
+ 55             51   2506    4/10936/26    11.32%      0.94
+ 56             52   2451    5/10938/26    11.51%      0.96
+ 57              3   2446    6/10939/27    11.52%      0.97
+ 58              1   2444    6/10940/28    11.53%      0.98
+ 59             88   2220    6/11037/30    11.84%      1.01
+ 60             88   2126    6/11040/30    12.15%      1.02
+ 61             42   2078    6/11043/30    12.30%      1.04
+ 62              5   2071    6/11044/30    12.32%      1.05
+ 63             64   2004    7/11046/30    12.55%      1.06
+ 64              4   1985    8/11056/30    12.57%      1.08
+ 65              1   1852    8/11139/32    12.57%      1.10
+ 66              1   1531    8/11321/37    12.57%      1.12
+ 67             20   1501    8/11331/38    12.65%      1.37
+ 68             19   1479    8/11334/38    12.71%      1.37
+ 69             41   1438    8/11334/38    12.86%      1.38
+ 70             19   1418    8/11335/38    12.93%      1.39
+ 71             77   1341    8/11335/38    13.20%      1.39
+ 72             19   1321    8/11336/38    13.27%      1.40
+ 73             44   1277    8/11336/38    13.43%      1.41
+ 74             19   1257    8/11337/38    13.50%      1.41
+ 75             40   1217    8/11337/38    13.64%      1.42
+ 76             19   1197    8/11338/38    13.71%      1.43
+ 77             18   1179    8/11338/38    13.77%      1.43
+ 78             18   1159    8/11340/38    13.84%      1.44
+ 79             37   1121    8/11341/38    13.97%      1.45
+ 80             19   1101    8/11342/38    14.04%      1.45
+ 81             19   1081    8/11343/38    14.10%      1.46
+ 82             20   1060    8/11344/38    14.18%      1.46
+ 83             12   1004    8/11385/38    14.22%      1.47
+ 84              1    733    8/11642/38    14.22%      1.49
+ 85              1    690    8/11682/38    14.23%      1.50
+ 86              1    639    8/11724/38    14.23%      1.51
+ 87              1    637    8/11725/38    14.23%      1.52
+ 88              1    635    8/11726/38    14.24%      1.53
+ 89              1    632    8/11728/38    14.24%      1.53
+ 90              1    630    8/11729/38    14.24%      1.54
+ 91              1    628    8/11730/38    14.25%      1.54
+ 92              1    627    8/11730/38    14.25%      1.55
+ 93              1    625    8/11731/38    14.25%      1.55
+ 94              1    624    8/11731/38    14.26%      1.56
+ 95              1    623    8/11731/38    14.26%      1.57
+ 96              1    622    8/11731/38    14.27%      1.57
+ 97              1    215   10/11991/47    14.27%      1.60
+ 98              1    148   10/12037/56    14.27%      1.61
+ 
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT       3991
+ Possibly detected                PT          0
+ Undetectable                     UD        124
+ ATPG untestable                  AU      23822
+ Not detected                     ND        145
+ -----------------------------------------------
+ total faults                             28082
+ test coverage                            14.27%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                          98
+     #basic_scan patterns                    41
+     #fast_sequential patterns               57
+ -----------------------------------------------
+            CPU Usage Summary Report
+ -----------------------------------------------
+ Total CPU time                            1.61
+ -----------------------------------------------
+# Reports
+set_faults -summary verbose
+set_faults -report uncollapsed
+report_summaries
+     Uncollapsed Stuck Fault Summary Report
+ -----------------------------------------------
+ fault class                     code   #faults
+ ------------------------------  ----  ---------
+ Detected                         DT       3991
+   detected_by_simulation         DS      (3691)
+   detected_by_implication        DI       (300)
+ Possibly detected                PT          0
+ Undetectable                     UD        124
+   undetectable-tied              UT        (48)
+   undetectable-blocked           UB         (8)
+   undetectable-redundant         UR        (68)
+ ATPG untestable                  AU      23822
+   atpg_untestable-not_detected   AN     (23822)
+ Not detected                     ND        145
+   not-observed                   NO       (145)
+ -----------------------------------------------
+ total faults                             28082
+ test coverage                            14.27%
+ -----------------------------------------------
+            Pattern Summary Report
+ -----------------------------------------------
+ #internal patterns                          98
+     #basic_scan patterns                    41
+     #fast_sequential patterns               57
+ -----------------------------------------------
+# Final patterns, binary format
+write_patterns b14_pattern_pscan.v -format binary -replace
+ End writing file 'b14_pattern_pscan.v' with 98 patterns, File_size = 20188, CPU_time = 0.0 sec.
+exit
