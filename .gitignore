@@ -1,0 +1,37 @@
+# Local Canvas exports
+/fall-2026-course-archive/
+/fall-2026-course-archive.zip
+/fall26-archive/
+/fall26-archive.zip
+[Cc]anvas-[Ee]xport*/
+[Cc]anvas-[Ee]xport*.zip
+.private/
+
+# Grade records, feedback, and restricted course guides
+[Gg]rades/
+[Gg]radebook/
+[Ff]eedback/
+[Gg]uides/
+*[Gg]rades*.pdf
+*[Gg]radebook*.pdf
+*[Ff]eedback*.pdf
+*[Gg]rading*[Rr]ubric*.pdf
+[Tt][Ee][Tt][Rr][AaEe][Mm][Aa][Xx]*.[pP][dD][fF]
+[Tt][Mm][Aa][Xx]*.[pP][dD][fF]
+[Dd]esign[Cc]ompiler*.[pP][dD][fF]
+[Dd]esign[ _-][Cc]ompiler*.[pP][dD][fF]
+[Dd][Cc]*[Gg]uide*.[pP][dD][fF]
+
+# Local credentials and Office temporary files
+.env
+.env.*
+credentials.json
+*.key
+*.p12
+*.pfx
+~$*
+
+# Local course handout and generated EDA output
+/final/final-topics_F26.pdf
+/project/**/*.log
+/project/**/*.rpt
